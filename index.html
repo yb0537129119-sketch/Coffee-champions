@@ -151,6 +151,15 @@ textarea{resize:vertical}
 .studio-actions button{margin:0}
 .studio-actions .studio-secondary{background:#393327;color:#f3e5c1}
 @media(max-width:680px){.studio-layout{grid-template-columns:1fr}.studio-preview{position:static}.studio-preview{order:-1}#posterCanvas{max-width:340px}}
+
+/* Responsive safety: prevent sideways drift while preserving pinch zoom */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+header,main,nav.tabs,.panel,.employee-card{box-sizing:border-box;max-width:100%}
+nav.tabs{display:flex;flex-wrap:wrap;gap:7px}
+nav.tabs .tab{flex:1 1 calc(50% - 7px);min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+img,canvas,video,svg{max-width:100%;height:auto}
+input,select,textarea,button{max-width:100%;min-width:0}
+.panel,.employee-card{overflow-wrap:anywhere}
 </style></head><body><header><div class="brand">קליית בראשית</div><div class="eyebrow">COFFEE CHAMPIONS</div><h1>סניפי <span>ביתר עילית</span></h1><div class="sub">מערכת התחרות הארצית של בראשית</div><button id="menuButton" type="button" aria-label="פתיחת תפריט" aria-expanded="false" style="position:absolute;top:14px;right:12px;width:44px;height:42px;margin:0;padding:0;background:#242424;border:1px solid #8e3440;font-size:25px">☰</button><div id="managerMenu" class="hidden" style="position:absolute;z-index:20;top:62px;right:12px;width:min(260px,calc(100vw - 24px));padding:12px;background:#171717;border:1px solid #8e3440;border-radius:12px;box-shadow:0 12px 35px #000b"><button id="managerToggle" type="button" style="margin:0;background:#292929;font-size:14px">🔐 כניסת מנהל סניף / מנהל אזור</button><div id="menuLogout" class="hidden"><button id="menuLogoutButton" type="button" style="margin-top:8px;background:#492027;font-size:14px">יציאה מחשבון מנהל</button></div></div></header>
 <section class="panel hidden" id="loginPanel" style="width:min(520px,calc(100% - 24px));margin:18px auto">
 <div class="branch-title">🔐 כניסת מנהל סניף</div><div class="note">בחרו סניף והזינו את הקוד האישי.</div>
