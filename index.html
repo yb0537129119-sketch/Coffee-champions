@@ -400,11 +400,68 @@ async function init(){try{const d=await api('me');if(d.user)await enter(d.user);
 
 let posterImageData='';
 function posterWrap(ctx,text,maxWidth){const words=String(text||'').split(/\s+/);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
-async function drawPoster(){const c=$('posterCanvas'),ctx=c.getContext('2d');if(!ctx)return;const W=c.width,H=c.height;ctx.fillStyle='#f5edda';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fffaf0';ctx.fillRect(38,38,W-76,H-76);ctx.strokeStyle='#c5a04b';ctx.lineWidth=5;ctx.strokeRect(58,58,W-116,H-116);
-ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#352a19';ctx.font='900 62px Arial';ctx.fillText('בראשית',W/2,150);ctx.fillStyle='#a27a20';ctx.font='bold 23px Arial';ctx.fillText('COFFEE CHAMPIONS',W/2,194);ctx.fillStyle='#b18a32';ctx.fillRect(170,225,W-340,4);
-const type=$('posterType').value,title=$('posterTitle').value||type,body=$('posterBody').value||'כאן יופיע תוכן המודעה שלך';ctx.fillStyle='#9b741e';ctx.font='bold 32px Arial';ctx.fillText(type,W/2,290);ctx.fillStyle='#302719';ctx.font='900 62px Arial';let titleLines=posterWrap(ctx,title,850);let ty=375;titleLines.slice(0,2).forEach(line=>{ctx.fillText(line,W/2,ty);ty+=76});
-let imageY=ty+20;if(posterImageData){const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=posterImageData});ctx.fillStyle='#fff';ctx.fillRect(155,imageY,770,470);const scale=Math.min(730/im.width,430/im.height);const iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,(W-iw)/2,imageY+(470-ih)/2,iw,ih);drawPosterText(ctx,body,$('posterPrice').value,$('posterFooter').value,imageY+515)}else{drawPosterText(ctx,body,$('posterPrice').value,$('posterFooter').value,imageY+80)}}
-function drawPosterText(ctx,body,price,footer,y){const W=1080;ctx.textAlign='center';ctx.direction='rtl';ctx.fillStyle='#443824';ctx.font='36px Arial';const lines=posterWrap(ctx,body,850).slice(0,5);lines.forEach((line,i)=>ctx.fillText(line,W/2,y+i*53));let fy=y+lines.length*53+45;if(price){ctx.fillStyle='#9b741e';ctx.font='900 64px Arial';ctx.fillText(price,W/2,fy);fy+=100}ctx.fillStyle='#6a5b40';ctx.font='bold 25px Arial';ctx.fillText(footer||'קליית בראשית',W/2,Math.min(fy,1260));ctx.fillStyle='#b18a32';ctx.fillRect(170,1280,740,3)}
+function posterRoundRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke()}}
+function posterLines(ctx,text,maxWidth,font,maxLines){ctx.font=font;const words=String(text||"").trim().split(/\s+/).filter(Boolean),lines=[];let line="";for(const word of words){const test=line?line+" "+word:word;if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}else line=test}if(line)lines.push(line);if(lines.length>maxLines){const clipped=lines.slice(0,maxLines);let last=clipped[maxLines-1];while(last&&ctx.measureText(last+"…").width>maxWidth)last=last.slice(0,-1);clipped[maxLines-1]=last+"…";return clipped}return lines}
+function posterDrawLines(ctx,lines,x,y,lineHeight,font,color){ctx.font=font;ctx.fillStyle=color;ctx.textAlign="center";ctx.direction="rtl";lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight))}
+async function drawPoster(){
+ const c=$("posterCanvas"),ctx=c.getContext("2d");if(!ctx)return;
+ const W=c.width,H=c.height,CX=W/2;
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#eee4ce";ctx.fillRect(0,0,W,H);
+ posterRoundRect(ctx,28,28,W-56,H-56,34,"#fffdf7","#c6a75c");
+ // Premium dark brand header
+ posterRoundRect(ctx,58,58,W-116,190,24,"#2d241b");
+ ctx.textAlign="center";ctx.direction="rtl";
+ ctx.fillStyle="#e4c46f";ctx.font="900 76px Arial";ctx.fillText("בראשית",CX,151);
+ ctx.fillStyle="#fff8e8";ctx.font="bold 26px Arial";ctx.fillText("קליית בראשית",CX,202);
+ ctx.fillStyle="#b58a32";ctx.fillRect(210,276,660,4);
+ const type=$("posterType").value||"הודעה";
+ const title=$("posterTitle").value.trim()||type;
+ const body=$("posterBody").value.trim()||"כאן יופיע תוכן המודעה שלך";
+ const price=$("posterPrice").value.trim();
+ const footer=$("posterFooter").value.trim()||"קליית בראשית";
+ // Type pill
+ posterRoundRect(ctx,360,304,360,62,28,"#f1e6c9","#d6bd7d");
+ ctx.fillStyle="#795b1d";ctx.font="bold 28px Arial";ctx.textAlign="center";ctx.fillText(type,CX,345);
+ // Large readable title, always kept inside the frame
+ let titleSize=82,titleLines=[];
+ for(;titleSize>=58;titleSize-=4){titleLines=posterLines(ctx,title,850,"900 "+titleSize+"px Arial",2);ctx.font="900 "+titleSize+"px Arial";if(titleLines.length<=2&&titleLines.every(t=>ctx.measureText(t).width<=850))break}
+ posterDrawLines(ctx,titleLines,CX,449, titleSize+17,"900 "+titleSize+"px Arial","#30251a");
+ // Product hero: image card or an intentional abstract brand motif, never empty space
+ const heroX=132,heroY=595,heroW=816,heroH=315;
+ posterRoundRect(ctx,heroX,heroY,heroW,heroH,24,"#f6efdf","#dfcfaa");
+ if(posterImageData){
+  const im=new Image();
+  await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=posterImageData});
+  const pad=18,scale=Math.min((heroW-pad*2)/im.width,(heroH-pad*2)/im.height),iw=im.width*scale,ih=im.height*scale;
+  ctx.save();ctx.beginPath();ctx.roundRect(heroX+pad,heroY+pad,heroW-pad*2,heroH-pad*2,16);ctx.clip();
+  ctx.fillStyle="#fff";ctx.fillRect(heroX+pad,heroY+pad,heroW-pad*2,heroH-pad*2);
+  ctx.drawImage(im,CX-iw/2,heroY+(heroH-ih)/2,iw,ih);ctx.restore();
+ }else{
+  const g=ctx.createRadialGradient(CX,heroY+145,18,CX,heroY+145,185);g.addColorStop(0,"#f8e7ae");g.addColorStop(1,"#e6d2a0");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(CX,heroY+155,138,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#b48b36";ctx.lineWidth=4;ctx.beginPath();ctx.arc(CX,heroY+155,112,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle="#6f5423";ctx.font="900 82px Arial";ctx.fillText("ב",CX,heroY+185);
+  ctx.fillStyle="#86651f";ctx.font="bold 24px Arial";ctx.fillText("איכות שמרגישים בכל מקום",CX,heroY+280);
+ }
+ // Description with measured wrapping
+ const bodyLines=posterLines(ctx,body,840,"34px Arial",3);
+ posterDrawLines(ctx,bodyLines,CX,980,45,"34px Arial","#514331");
+ // Price / offer block. Long wording wraps instead of spilling past the edge.
+ if(price){
+  posterRoundRect(ctx,112,1090,856,156,24,"#30251b","#c7a354");
+  const priceLines=posterLines(ctx,price,780,"900 48px Arial",2);
+  let pSize=48;
+  while(pSize>34&&priceLines.some(line=>{ctx.font="900 "+pSize+"px Arial";return ctx.measureText(line).width>780}))pSize-=2;
+  posterDrawLines(ctx,priceLines,CX,1155,58,"900 "+pSize+"px Arial","#f8e9bd");
+ }else{
+  ctx.fillStyle="#b58a32";ctx.fillRect(230,1167,620,3);
+ }
+ // Quiet footer and framing
+ ctx.textAlign="center";ctx.direction="rtl";ctx.fillStyle="#766345";ctx.font="bold 25px Arial";
+ ctx.fillText(footer,CX,1300,850);
+ ctx.fillStyle="#b58a32";ctx.fillRect(410,1320,260,3);
+}
 async function compressPosterImage(file){if(!file)return '';const url=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});const im=new Image();await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=url});const scale=Math.min(1,1600/Math.max(im.width,im.height)),w=Math.round(im.width*scale),h=Math.round(im.height*scale),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);return c.toDataURL('image/jpeg',.84)}
 ['posterType','posterTitle','posterBody','posterPrice','posterFooter'].forEach(id=>$(id).addEventListener('input',drawPoster));$('posterImage').addEventListener('change',async()=>{const f=$('posterImage').files[0];if(!f)return;try{$('posterImageStatus').textContent='מכווץ תמונה...';posterImageData=await compressPosterImage(f);$('posterImageStatus').textContent='התמונה הוקטנה ומוכנה למודעה.';drawPoster()}catch(e){posterImageData='';$('posterImageStatus').textContent='לא ניתן לטעון את התמונה.'}});
 $('posterReset').onclick=()=>{$('posterType').value='מבצע השבוע';$('posterTitle').value='';$('posterBody').value='';$('posterPrice').value='';$('posterFooter').value='קליית בראשית · איכות שמרגישים בכל כוס';$('posterImage').value='';posterImageData='';$('posterImageStatus').textContent='התמונה תכווץ אוטומטית לפני השימוש.';drawPoster()};
