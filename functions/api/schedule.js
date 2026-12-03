@@ -1,8 +1,8 @@
 import {json,requireAuth,sameOrigin,digest,randomToken} from "./_auth.js";
 const BRANCHES=["ביתר עילית A","ביתר עילית B"];
 const clean=v=>String(v??"").trim();
-const validDate=v=>/^20\\d{2}-\\d{2}-\\d{2}$/.test(v);
-const validTime=v=>/^([01]\\d|2[0-3]):[0-5]\\d$/.test(v);
+const validDate=v=>/^20\d{2}-\d{2}-\d{2}$/.test(v);
+const validTime=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 const weekEnd=start=>{const d=new Date(start+"T12:00:00");d.setDate(d.getDate()+7);return d.toISOString().slice(0,10)};
 const allowed=(u,b)=>u.role==="admin"||u.branch===b;
 async function audit(env,actor,action,entity,id,before,after){await env.COFFEE_DB.prepare("INSERT INTO schedule_audit_log(actor_type,actor_id,action,entity,entity_id,before_json,after_json) VALUES('manager',?,?,?,?,?,?)").bind(actor,action,entity,String(id),before?JSON.stringify(before):null,after?JSON.stringify(after):null).run()}
@@ -31,7 +31,7 @@ export async function onRequestPost({request,env}){
   const b=await request.json(),action=clean(b.action),branch=clean(b.branch);
   if(!BRANCHES.includes(branch)||!allowed(user,branch))return json({error:"אין הרשאה לסניף הזה."},403);
   if(action==="add_employee"){
-   const name=clean(b.name).replace(/\\s+/g," "),phone=clean(b.phone);
+   const name=clean(b.name).replace(/\s+/g," "),phone=clean(b.phone);
    if(name.length<2||name.length>80||phone.length>30)return json({error:"שם או טלפון אינם תקינים."},400);
    const id=crypto.randomUUID();
    await env.COFFEE_DB.batch([
