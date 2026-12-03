@@ -84,3 +84,13 @@ CREATE TABLE IF NOT EXISTS schedule_special_days (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   PRIMARY KEY(branch, shift_date)
 );
+
+-- Seed the pilot rosters from the existing branch roster table without modifying it.
+INSERT OR IGNORE INTO schedule_employees(id,name,phone)
+SELECT lower(hex(randomblob(16))), roster.employee, NULL
+FROM (SELECT DISTINCT employee FROM branch_employees WHERE branch IN ('ביתר עילית A','ביתר עילית B')) AS roster;
+INSERT OR IGNORE INTO schedule_employee_branches(employee_id,branch)
+SELECT e.id, roster.branch
+FROM schedule_employees e
+JOIN branch_employees roster ON roster.employee=e.name
+WHERE roster.branch IN ('ביתר עילית A','ביתר עילית B');
