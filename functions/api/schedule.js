@@ -33,13 +33,21 @@ export async function onRequestPost({request,env}){
   if(action==="add_employee"){
    const name=clean(b.name).replace(/\s+/g," "),phone=clean(b.phone);
    if(name.length<2||name.length>80||phone.length>30)return json({error:"שם או טלפון אינם תקינים."},400);
-   const id=crypto.randomUUID();
-   await env.COFFEE_DB.batch([
-    env.COFFEE_DB.prepare("INSERT INTO schedule_employees(id,name,phone) VALUES(?,?,?)").bind(id,name,phone||null),
-    env.COFFEE_DB.prepare("INSERT INTO schedule_employee_branches(employee_id,branch) VALUES(?,?)").bind(id,branch)
-   ]);
-   await audit(env,user.username,"create","employee",id,null,{id,name,phone,branch});
-   return json({ok:true,employee:{id,name,phone}});
+   let existing=await env.COFFEE_DB.prepare("SELECT id,phone FROM schedule_employees WHERE name=? AND active=1 ORDER BY created_at LIMIT 1").bind(name).first();
+   const id=existing?.id||crypto.randomUUID();
+   const already=existing?await employeeInBranch(env,id,branch):false;
+   if(already)return json({error:"העובד כבר משויך לסניף הזה."},409);
+   if(existing){
+    await env.COFFEE_DB.prepare("INSERT INTO schedule_employee_branches(employee_id,branch) VALUES(?,?)").bind(id,branch).run();
+    if(phone)await env.COFFEE_DB.prepare("UPDATE schedule_employees SET phone=? WHERE id=? AND (phone IS NULL OR phone='')").bind(phone,id).run();
+   }else{
+    await env.COFFEE_DB.batch([
+     env.COFFEE_DB.prepare("INSERT INTO schedule_employees(id,name,phone) VALUES(?,?,?)").bind(id,name,phone||null),
+     env.COFFEE_DB.prepare("INSERT INTO schedule_employee_branches(employee_id,branch) VALUES(?,?)").bind(id,branch)
+    ]);
+   }
+   await audit(env,user.username,existing?"add_branch":"create","employee",id,null,{id,name,phone,branch});
+   return json({ok:true,employee:{id,name,phone:phone||existing?.phone||""},linkedExisting:!!existing});
   }
   if(action==="link"){
    const employeeId=clean(b.employee_id);
