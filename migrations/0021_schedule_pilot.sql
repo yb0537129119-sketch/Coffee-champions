@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS schedule_employees (
   active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_schedule_employees_name ON schedule_employees(name COLLATE NOCASE);
 CREATE TABLE IF NOT EXISTS schedule_employee_branches (
   employee_id TEXT NOT NULL REFERENCES schedule_employees(id) ON DELETE CASCADE,
   branch TEXT NOT NULL CHECK(branch IN ('ביתר עילית A','ביתר עילית B')),
