@@ -33,7 +33,7 @@ export async function onRequestPost({request,env}){
   if(action==="add_employee"){
    const name=clean(b.name).replace(/\s+/g," "),phone=clean(b.phone);
    if(name.length<2||name.length>80||phone.length>30)return json({error:"שם או טלפון אינם תקינים."},400);
-   let existing=await env.COFFEE_DB.prepare("SELECT id,phone FROM schedule_employees WHERE name=? AND active=1 ORDER BY created_at LIMIT 1").bind(name).first();
+   let existing=await env.COFFEE_DB.prepare("SELECT id,phone FROM schedule_employees WHERE name=? COLLATE NOCASE AND active=1 ORDER BY created_at LIMIT 1").bind(name).first();
    const id=existing?.id||crypto.randomUUID();
    const already=existing?await employeeInBranch(env,id,branch):false;
    if(already)return json({error:"העובד כבר משויך לסניף הזה."},409);
