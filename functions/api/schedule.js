@@ -119,5 +119,5 @@ export async function onRequestPost({request,env}){
    return json({ok:true});
   }
   return json({error:"פעולה לא מוכרת."},400);
- }catch(e){return json({error:"לא ניתן לשמור: "+String(e?.message||e)},500)}
+ }catch(e){const message=String(e?.message||e);if(/UNIQUE constraint|constraint failed/i.test(message))return json({error:"המשבצת נתפסה או השתנתה אצל מנהל אחר. רענן את השבוע ונסה שוב."},409);return json({error:"לא ניתן לשמור: "+message},500)}
 }
