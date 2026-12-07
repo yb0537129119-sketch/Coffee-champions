@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0df"><title>משוב עובדים | קליית בראשית</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{font-family:Arial,sans-serif;background:linear-gradient(145deg,#fff9e9,#f1e7c9 60%,#f8f3e5);color:#302b20;min-height:100vh}
+header{padding:25px 14px 20px;text-align:center;background:linear-gradient(120deg,#fffdf5,#f0e5c4);border-bottom:2px solid #d5bd79}
+.brand{font-size:27px;font-weight:900}.eyebrow{margin-top:7px;color:#9b741b;font-size:11px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(25px,6vw,36px);margin:12px 0 5px}.sub{color:#75694f;line-height:1.6}
+main{width:min(760px,100%);margin:auto;padding:16px 12px 48px}
+.panel{background:#fffdf6;border:1px solid #e2d5b4;border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #6b54200d}
+h2{font-size:20px;margin:0 0 7px}.muted{font-size:13px;color:#75694f;line-height:1.6}
+label{display:block;margin:15px 0 6px;font-size:14px;font-weight:bold;color:#554a35}
+select,textarea{width:100%;max-width:100%;padding:13px;border:1px solid #cdbd91;border-radius:10px;background:#fffefa;color:#302b20;font:16px Arial}
+textarea{min-height:86px;resize:vertical;line-height:1.5}
+button,.linkbtn{display:block;width:100%;padding:14px;border-radius:11px;border:1px solid #a98224;background:linear-gradient(120deg,#b58a24,#d8b84f);color:#241d0f;font-size:16px;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;margin-top:16px}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#fff8e6;color:#59451b;border-color:#d8c795}
+.notice{display:none;margin:12px 0;padding:12px;border-radius:10px;background:#fff5dc;border:1px solid #d8bd76;color:#5c4618;line-height:1.5}
+.hidden{display:none!important}.question{padding:12px 0;border-bottom:1px solid #eee5d0}.question:last-of-type{border-bottom:0}
+.rating{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rating label{margin:0;display:flex;justify-content:center;align-items:center;border:1px solid #d8c795;border-radius:10px;padding:12px 4px;background:#fffaf0;font-size:19px;cursor:pointer}.rating input{position:absolute;opacity:0}.rating label:has(input:checked){background:#f3e4b8;border:2px solid #ad8425}
+.feedback-item{border:1px solid #e2d5b4;border-radius:12px;padding:14px;margin:10px 0;background:#fffaf0}
+.feedback-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:bold}.date{font-size:12px;color:#84775c;margin-top:5px}
+.answer{margin-top:10px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.answer b{color:#76591a}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{flex:1;min-width:150px}
+@media(max-width:420px){main{padding-left:9px;padding-right:9px}.panel{padding:13px}}
+</style></head>
+<body>
+<header><div class="brand">קליית בראשית</div><div class="eyebrow">COFFEE CHAMPIONS</div><h1>משוב עובדים</h1><div class="sub">הדעה שלך חשובה לנו. ביחד משפרים את החנות ואת סביבת העבודה.</div></header>
+<main>
+<section class="panel" id="formPanel">
+<h2>📝 שליחת משוב</h2><div class="muted">בחרו את הסניף ואת שמכם. המשוב מגיע לאזור הניהול ונגיש למנהל האזור בלבד.</div>
+<div id="notice" class="notice" role="status"></div>
+<form id="feedbackForm">
+<label for="branch">בחירת סניף</label><select id="branch" required><option value="">בחרו סניף</option><option>ביתר עילית A</option><option>ביתר עילית B</option></select>
+<label for="employee">בחירת עובד</label><select id="employee" required disabled><option value="">קודם בחרו סניף</option></select>
+<div class="question"><label>איך היית מדרג/ת את חוויית העבודה שלך בסניף?</label><div class="rating">
+<label><input type="radio" name="rating" value="1" >1 ⭐</label><label><input type="radio" name="rating" value="2" >2 ⭐</label><label><input type="radio" name="rating" value="3" >3 ⭐</label><label><input type="radio" name="rating" value="4" >4 ⭐</label><label><input type="radio" name="rating" value="5" checked>5 ⭐</label>
+</div></div>
+<div class="question"><label for="atmosphere">איך האווירה והיחס בין העובדים?</label><textarea id="atmosphere" maxlength="1500" placeholder="אפשר לפרט בחופשיות..."></textarea></div>
+<div class="question"><label for="improvement">מה לדעתך הדבר הכי חשוב שאפשר לשפר בחנות?</label><textarea id="improvement" maxlength="2000" placeholder="לדוגמה: סידור החנות, שירות, ניקיון, תצוגה..."></textarea></div>
+<div class="question"><label for="equipment">האם חסר ציוד, מוצרים או משהו שמקשה על העבודה?</label><textarea id="equipment" maxlength="1500"></textarea></div>
+<div class="question"><label for="management">איך התקשורת עם המנהלים והאם מקבלים מענה כשצריך?</label><textarea id="management" maxlength="1500"></textarea></div>
+<div class="question"><label for="teamwork">האם חלוקת המשימות והעומס בין העובדים הוגנת?</label><textarea id="teamwork" maxlength="1500"></textarea></div>
+<div class="question"><label for="comfort">מה יכול להפוך את המשמרת לנוחה ויעילה יותר?</label><textarea id="comfort" maxlength="1500"></textarea></div>
+<div class="question"><label for="concern">יש משהו שמפריע לך או שחשוב לך שההנהלה תדע?</label><textarea id="concern" maxlength="2000"></textarea></div>
+<div class="question"><label for="suggestion">איזה רעיון חדש היית רוצה להציע לבראשית?</label><textarea id="suggestion" maxlength="2000"></textarea></div>
+<button id="send" type="submit">שליחת משוב 🔒</button>
+</form><div class="muted" style="text-align:center;margin-top:10px">המשוב נשלח באופן פרטי. עובדים אחרים אינם יכולים לצפות בתשובות.</div>
+</section>
+<section class="panel hidden" id="adminPanel">
+<div class="toolbar"><div style="flex:1"><h2>🔐 אזור מנהל – משובים</h2><div class="muted">הגישה לתשובות מוגנת בהרשאת מנהל אזור.</div></div><button class="secondary" id="refresh" style="width:auto;margin:0">רענון</button></div>
+<label for="filter">סינון לפי סניף</label><select id="filter"><option value="">כל הסניפים</option><option>ביתר עילית A</option><option>ביתר עילית B</option></select>
+<div id="adminNotice" class="notice"></div><div id="feedbackList"><div class="muted">טוען משובים...</div></div>
+</section>
+<div class="muted" style="text-align:center"><a href="/" style="color:#80621c">חזרה ל-COFFEE CHAMPIONS</a></div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let isAdmin=false;
+async function api(url,options={}){const r=await fetch(url,{...options,credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({error:"שגיאת שרת"}));if(!r.ok)throw Error(d.error||"שגיאת שרת");return d}
+function notice(message,box="notice"){const el=$(box);el.textContent=message;el.style.display="block"}
+async function loadEmployees(){const branch=$("branch").value,select=$("employee");select.disabled=true;select.innerHTML='<option value="">טוען עובדים...</option>';if(!branch){select.innerHTML='<option value="">קודם בחרו סניף</option>';return}try{const d=await api("/api/branch-employees?branch="+encodeURIComponent(branch));select.innerHTML='<option value="">בחירת עובד</option>'+(d.employees||[]).map(x=>'<option value="'+esc(x.employee)+'">'+esc(x.employee)+'</option>').join("");select.disabled=false;if(!(d.employees||[]).length)select.innerHTML='<option value="">אין עובדים רשומים בסניף</option>'}catch(e){select.innerHTML='<option value="">לא ניתן לטעון עובדים</option>';notice(e.message)}}
+$("branch").addEventListener("change",loadEmployees);
+$("feedbackForm").addEventListener("submit",async e=>{e.preventDefault();const branch=$("branch").value,employee=$("employee").value;if(!branch||!employee)return notice("יש לבחור סניף ועובד.");const btn=$("send");btn.disabled=true;btn.textContent="שולח משוב...";const body={branch,employee,rating:Number(document.querySelector('input[name="rating"]:checked')?.value||5)};["atmosphere","improvement","equipment","management","teamwork","comfort","concern","suggestion"].forEach(k=>body[k]=$(k).value);try{await api("/api/feedback",{method:"POST",body:JSON.stringify(body)});$("feedbackForm").reset();$("employee").innerHTML='<option value="">קודם בחרו סניף</option>';$("employee").disabled=true;notice("תודה! המשוב נשלח בהצלחה ונשמר באופן פרטי.");window.scrollTo({top:0,behavior:"smooth"})}catch(err){notice(err.message)}finally{btn.disabled=false;btn.textContent="שליחת משוב 🔒"}});
+function render(rows){const labels={atmosphere:"אווירה ויחס",improvement:"מה לשפר",equipment:"ציוד ומוצרים",management:"תקשורת עם הנהלה",teamwork:"חלוקת משימות",comfort:"נוחות המשמרת",concern:"דברים שחשוב לדעת",suggestion:"רעיונות"};const box=$("feedbackList");box.innerHTML=rows.length?rows.map(x=>{let a=x.answers||{};return '<article class="feedback-item"><div class="feedback-head"><span>'+esc(x.employee)+' · '+esc(x.branch)+'</span><span>'+Number(x.rating)+' / 5 ⭐</span></div><div class="date">'+new Date(x.created_at).toLocaleString("he-IL")+'</div>'+Object.entries(labels).map(([k,label])=>a[k]?'<div class="answer"><b>'+label+':</b><br>'+esc(a[k])+'</div>':"").join("")+'</article>'}).join(""):'<div class="muted" style="padding:18px 0">עדיין לא התקבלו משובים.</div>'}
+async function loadFeedback(){if(!isAdmin)return;try{const branch=$("filter").value;const d=await api("/api/feedback"+(branch?"?branch="+encodeURIComponent(branch):""));render(d.feedback||[]);$("adminNotice").style.display="none"}catch(e){notice(e.message,"adminNotice")}}
+$("filter").addEventListener("change",loadFeedback);$("refresh").addEventListener("click",loadFeedback);
+async function init(){try{const d=await api("/api/me");isAdmin=d.user?.role==="admin";if(isAdmin){$("adminPanel").classList.remove("hidden");if(new URLSearchParams(location.search).get("admin")==="1")$("adminPanel").scrollIntoView({block:"start"});await loadFeedback()}}catch{}}
+init();
+})();
+</script></body></html>
