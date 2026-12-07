@@ -24,7 +24,7 @@ export async function onRequestPost({request,env}){
   ).bind(branch,employee,branch,employee).first();
   if(!exists)return json({error:"העובד לא נמצא ברשימת העובדים של הסניף. רעננו ובחרו עובד מהרשימה."},400);
   const recent=await env.COFFEE_DB.prepare(
-   "SELECT id FROM employee_feedback WHERE branch=? AND employee=? AND created_at>datetime('now','-30 seconds') LIMIT 1"
+   "SELECT id FROM employee_feedback WHERE branch=? AND employee=? AND julianday(created_at)>julianday('now','-30 seconds') LIMIT 1"
   ).bind(branch,employee).first();
   if(recent)return json({error:"המשוב האחרון כבר נקלט. אפשר לשלוח משוב נוסף בעוד חצי דקה."},429);
   const result=await env.COFFEE_DB.prepare(
