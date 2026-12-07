@@ -35,10 +35,18 @@ export async function onRequestPost({request,env}){
 }
 export async function onRequestGet({request,env}){
  try{
-  const user=await requireAuth(request,env,"admin");
-  if(!user)return json({error:"הצפייה במשובים מותרת למנהל האזור בלבד. התחברו כמנהל ראשי באתר."},403);
-  const url=new URL(request.url),branch=url.searchParams.get("branch");
+  const user=await requireAuth(request,env);
+  if(!user||!["admin","branch"].includes(user.role))
+   return json({error:"הצפייה במשובים מותרת למנהלים בלבד. התחברו לחשבון מנהל."},403);
+  const url=new URL(request.url);
+  let branch=url.searchParams.get("branch");
   if(branch&&!BRANCHES.includes(branch))return json({error:"הסניף שנבחר אינו תקין."},400);
+  // מנהל סניף רואה רק את הסניף המשויך לחשבון שלו.
+  if(user.role==="branch"){
+   if(!BRANCHES.includes(user.branch))return json({error:"לא הוגדר סניף לחשבון המנהל."},403);
+   if(branch&&branch!==user.branch)return json({error:"אין הרשאה לצפות במשובים של סניף אחר."},403);
+   branch=user.branch;
+  }
   const rows=branch
    ? await env.COFFEE_DB.prepare("SELECT id,branch,employee,rating,answers_json,created_at FROM employee_feedback WHERE branch=? ORDER BY created_at DESC LIMIT 500").bind(branch).all()
    : await env.COFFEE_DB.prepare("SELECT id,branch,employee,rating,answers_json,created_at FROM employee_feedback ORDER BY created_at DESC LIMIT 500").all();
