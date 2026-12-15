@@ -1,25 +1,64 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#f5f0df">
 <title>משמרות בלייב | קליית בראשית</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f0df;color:#302b20;font-family:Arial,sans-serif}
-header{background:#fffaf0;border-bottom:3px solid #a32638;padding:20px 14px;text-align:center}
-header strong{font-size:25px;color:#a32638}header div{color:#8c6a20;margin-top:7px;font-size:12px;letter-spacing:2px}
-main{width:min(1050px,100%);margin:auto;padding:15px 12px 45px}
-.tools,.day,.summary{background:#fffdf6;border:1px solid #dfd2ad;border-radius:13px;padding:14px;margin-bottom:12px;box-shadow:0 3px 12px #6b54200d}
-.tools{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field label{display:block;font-weight:bold;margin-bottom:6px}
-input,select{padding:11px;border:1px solid #cdbd91;border-radius:9px;background:white;font-size:16px;color:#302b20}
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
+body{background:#f5f0df;color:#302b20;font-family:Arial,sans-serif}
+header{background:#fffaf0;border-bottom:3px solid #a32638;padding:18px 12px;text-align:center;width:100%}
+header strong{font-size:25px;color:#a32638}header div{color:#8c6a20;margin-top:7px;font-size:12px;letter-spacing:1.5px}
+main{width:100%;max-width:1050px;margin:0 auto;padding:14px 12px 40px;min-width:0}
+.tools,.day,.summary{background:#fffdf6;border:1px solid #dfd2ad;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 3px 12px #6b54200d;min-width:0;max-width:100%}
+.tools{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{min-width:0}.field label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{max-width:100%;min-width:0;padding:11px;border:1px solid #cdbd91;border-radius:9px;background:white;font-size:16px;color:#302b20}
 .hint{font-size:12px;color:#74684f}.updated{margin-inline-start:auto}
-.day h2{font-size:19px;margin:0 0 12px;border-right:4px solid #a32638;padding:6px 9px;background:#f3ead2}
-.group{margin:10px 0}.group h3{font-size:15px;color:#8c2636;margin:0 0 7px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 7px;text-align:right;border:1px solid #d9c99f}th{background:#252525;color:#fff;font-size:12px}tbody tr:nth-child(even){background:#fbf7ec}
-.pill{display:inline-block;background:#f1e8cf;border-radius:20px;padding:4px 8px;font-size:12px}
-.empty{text-align:center;padding:24px;color:#74684f}
-.summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#74684f;font-size:13px}
-@media(max-width:560px){header strong{font-size:21px}.day{padding:10px}table{font-size:12px}th,td{padding:8px 5px}.hide-mobile{display:none}}
+.day{padding:15px}
+.day h2{font-size:19px;margin:0 0 13px;border-right:4px solid #a32638;padding:8px 10px;background:#f3ead2;border-radius:7px;line-height:1.35}
+.group{margin:12px 0 16px;min-width:0}.group:last-child{margin-bottom:0}
+.group h3{font-size:15px;color:#8c2636;margin:0 0 8px}
+table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:15px;overflow:hidden;border:1px solid #d9c99f;border-radius:10px}
+th,td{padding:11px 9px;text-align:right;border-left:1px solid #e2d7bb;border-bottom:1px solid #e2d7bb;vertical-align:middle;overflow-wrap:anywhere;line-height:1.4}
+th{background:#302b20;color:#fff;font-size:13px;font-weight:700}
+th:first-child,td:first-child{width:27%}
+th:nth-child(2),td:nth-child(2){width:25%}
+th:nth-child(3),td:nth-child(3){width:22%;direction:ltr;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:last-child,td:last-child{border-left:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fbf7ec}
+tbody tr:hover{background:#f5edda}
+.pill{display:inline-block;background:#f1e8cf;border:1px solid #e2d3aa;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:700;white-space:normal}
+.empty{text-align:center;padding:24px 12px;color:#74684f;background:#fffdf6;border-radius:12px}
+.summary{display:flex;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;color:#5f543e;font-size:13px;font-weight:600}
+#list{min-width:0;width:100%}
+@media(max-width:600px){
+ header{padding:16px 10px}header strong{font-size:21px}
+ main{padding:10px 8px 30px}
+ .tools{gap:9px;padding:11px}
+ .field{flex:1 1 135px}
+ input,select{width:100%;font-size:16px}
+ .updated{flex:1 1 100%;margin:0}
+ .summary{padding:11px;font-size:12px;gap:8px}
+ .day{padding:10px;margin-bottom:10px}
+ .day h2{font-size:17px;margin-bottom:10px}
+ .group{margin:10px 0 14px}
+ .group h3{font-size:14px}
+ table{font-size:14px}
+ th,td{padding:10px 7px}
+ th{font-size:12px}
+ th:first-child,td:first-child{width:29%}
+ th:nth-child(2),td:nth-child(2){width:25%}
+ th:nth-child(3),td:nth-child(3){width:26%}
+ .hide-mobile{display:none!important}
+}
+@media(max-width:380px){
+ main{padding-inline:6px}
+ .day{padding:8px}
+ th,td{padding:9px 5px;font-size:13px}
+ .pill{padding:4px 6px;font-size:11px}
+}
 </style></head>
 <body>
 <header><strong>קליית בראשית · משמרות</strong><div>לוח משמרות שבועי · עדכון חי</div></header>
